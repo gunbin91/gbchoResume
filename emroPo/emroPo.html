@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Portfolio | 차세대 구매관리 시스템</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        :root {
+            --bg-color: #1a1a1a;
+            --card-color: #2a2a2a;
+            --primary-color: #00bfa5; /* Teal */
+            --text-color: #e0e0e0;
+            --text-secondary-color: #b0b0b0;
+            --border-color: #444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        header h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 10px; color: #fff; }
+        header .subtitle { font-size: 1.2rem; font-weight: 300; color: var(--primary-color); margin-bottom: 15px; }
+        header .project-meta { font-size: 1rem; color: var(--text-secondary-color); }
+        .section { background-color: var(--card-color); border-radius: 12px; padding: 35px; margin-bottom: 40px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .section-title { font-size: 2rem; font-weight: 700; color: var(--primary-color); margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-color); display: inline-block; }
+        p { font-size: 1rem; color: var(--text-secondary-color); margin-bottom: 15px; }
+        ul { list-style: none; padding-left: 0; }
+        ul li {
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300bfa5" class="bi bi-check-circle-fill" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>') no-repeat left 5px;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            color: var(--text-secondary-color);
+            font-size: 1rem;
+        }
+        strong { color: var(--primary-color); font-weight: 500; }
+        .tech-stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .tech-category h4 { font-size: 1.2rem; color: #fff; margin-bottom: 10px; border-left: 3px solid var(--primary-color); padding-left: 10px; }
+        .tech-category span { display: inline-block; background-color: #333; color: var(--text-secondary-color); padding: 5px 12px; border-radius: 15px; margin: 4px; font-size: 0.9rem; }
+        .project-title { font-size: 1.7rem; font-weight: 700; color: #fff; margin-bottom: 15px; }
+        
+        .mermaid {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .mermaid svg { max-width: 100%; }
+
+        .process-box {
+            background-color: rgba(0, 191, 165, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+        .process-box h5 { font-size: 1.1rem; color: var(--primary-color); margin-bottom: 10px; }
+        .feature-detail { margin-top: 30px; }
+        .feature-detail h4 { font-size: 1.3rem; color: #fff; margin-bottom: 15px; }
+        .feature-detail .process-flow { list-style-type: decimal; padding-left: 20px; }
+        .feature-detail .process-flow li { background: none; padding-left: 10px; margin-bottom: 8px; }
+        .ui-image { text-align: center; margin: 25px 0; }
+        .ui-image img { max-width: 90%; height: auto; border: 1px solid var(--border-color); border-radius: 8px; padding: 5px; background-color: #333; }
+        .caption { text-align: center; font-style: italic; color: #888; margin-top: 8px; font-size: 0.9rem; }
+        hr.divider { border: 1px solid var(--border-color); margin: 40px 0; }
+        footer { text-align: center; padding: 30px; color: var(--text-secondary-color); font-size: 0.9rem; }
+
+        /* Modal Styles */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            padding-top: 50px; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.9);
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 1200px;
+            text-align: center;
+        }
+        .modal-content img, .modal-content svg {
+            max-width: 100%;
+            max-height: 85vh;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .close:hover, .close:focus {
+            color: #bbb;
+            text-decoration: none;
+        }
+        .modal-trigger {
+            cursor: zoom-in;
+            transition: 0.3s;
+        }
+        .modal-trigger:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>SAP 연동 구매 관리 시스템 구축</h1>
+            <p class="subtitle">구매 프로세스 자동화 및 데이터 기반의 전략적 의사결정 지원</p>
+            <p class="project-meta">
+                <strong>프로젝트 기간:</strong> 2024.08 ~ 2025.03 | 
+                <strong>고객사:</strong> 슈피겐코리아 | 
+                <strong>팀 구성:</strong> 5명
+            </p>
+        </header>
+
+        <section id="overview" class="section">
+            <h2 class="section-title">프로젝트 개요</h2>
+            <p>
+                본 프로젝트는 <strong>(주)엠로(EMRO)</strong>의 SCM 솔루션을 기반으로 협력사 발굴, 입찰, 계약, 발주에 이르는 <strong>구매 업무 전반을 자동화하고 효율화</strong>하는 차세대 구매관리 시스템(SCM)을 구축하는 것을 목표로 합니다. <strong>SAP ERP 및 외부 전문 서비스(KODATA, Glosign, DAMO)와의 유기적인 연동</strong>을 통해 데이터 정합성을 확보하고, 구매 프로세스의 투명성과 속도를 획기적으로 개선하여 구매 담당자의 수작업을 최소화하고 데이터 기반의 전략적 의사결정을 지원합니다.
+            </p>
+            <ul>
+                <li><strong>프로젝트 목표:</strong> 분산된 구매 프로세스를 중앙화하고 ERP와 실시간 데이터 동기화를 통해 조달 업무의 투명성 및 효율성 극대화</li>
+                <li><strong>나의 역할:</strong> 풀스택 개발자로서 외부 시스템 연동 모듈 개발, 핵심 비즈니스 로직 구현, 데이터 모델링 및 백엔드 시스템 설계를 주도</li>
+            </ul>
+        </section>
+
+        <section id="core-process" class="section">
+            <h2 class="section-title">주요 개발 기능 및 프로세스</h2>
+            <p>시스템의 핵심은 외부 시스템과의 안정적인 데이터 연동과 복잡한 내부 워크플로우의 자동화입니다. 특히 아래의 외부 시스템 연동 개발을 주도적으로 담당하여 프로세스 자동화를 구현했습니다.</p>
+
+            <div class="project">
+                <h3 class="project-title">1. 외부 시스템 연동 모듈 개발</h3>
+                <p>SAP ERP, DAMO, KODATA, GLOSIGN 등 다양한 외부 시스템과의 연동을 통해 데이터 동기화 및 업무 프로세스를 자동화했습니다.</p>
+                
+                <h4>전체 연동 프로세스 흐름도</h4>
+                <div class="mermaid modal-trigger">
+                    sequenceDiagram
+                        participant User as 사용자
+                        participant SCM as SCM 시스템
+                        participant SAP as SAP ERP
+                        participant Others as 외부 API (DAMO, KODATA, Glosign)
+
+                        User->>SCM: 협력사/계약/결재 정보 변경 및 요청
+                        SCM->>SAP: (FI-22, FI-23) 정보 동기화 요청
+                        SAP-->>SCM: 처리 결과 반환
+                        
+                        SCM->>Others: API 호출 (결재상신/정보조회/계약발송)
+                        Others-->>SCM: Webhook 또는 응답으로 결과 전송
+                        SCM->>SCM: 수신 데이터 파싱 및 DB 저장
+                </div>
+
+                <div class="feature-detail">
+                    <h4>SAP ERP 연동 (협력사 마스터 및 계좌 정보)</h4>
+                    <p>SCM 시스템과 SAP ERP 간의 데이터 정합성을 유지하기 위해, 협력사 정보가 변경될 때마다 실시간으로 SAP에 전송하는 인터페이스를 개발했습니다.</p>
+                    <ul>
+                        <li><strong>담당 ���터페이스:</strong> <code>FI_22_SAP_RECIVE_VENDOR</code>, <code>FI_23_SAP_RECIVE_VENDOR_BANK_ACCOUNT</code></li>
+                    </ul>
+                    <div class="process-box">
+                        <h5>💡 핵심 프로세스</h5>
+                        <ol class="process-flow">
+                            <li>사용자가 SCM 시스템 UI(Google Polymer 기반)에서 협력사 정보를 등록 또는 수정합니다.</li>
+                            <li>백엔드(Java/Spring)에서 변경된 데이터를 감지하고, SAP PI/PO를 통해 전송할 데이터 형식으로 가공합니다.</li>
+                            <li>가공된 데이터를 SAP ERP의 해당 인터페이스로 전송하여 데이터를 실시간으로 동기화합니다.</li>
+                            <li>성공/실패 결과를 SCM 시스템에 기록하고, 사용자가 UI에서 송수신 결과를 직접 확인할 수 있도록 구현했습니다.</li>
+                        </ol>
+                    </div>
+                    <div class="ui-image">
+                        <img src="emro화면ui.PNG" alt="인터페이스 송수신 결과 UI" class="modal-trigger">
+                        <p class="caption">SAP 인터페이스 송수신 결과 조회 UI (클릭하여 확대)</p>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="feature-detail">
+                    <h4>DAMO 그룹웨어 연동 (전자결재)</h4>
+                    <p>SCM에서 발생한 모든 결재 문서를 DAMO 그룹웨어의 전자결재 시스템과 연동하여 일원화된 결재 프로세스를 제공합니다.</p>
+                    
+                    <div class="process-box">
+                        <h5>💡 핵심 프로세스 (API & Webhook 양방향 통신)</h5>
+                        <ol class="process-flow">
+                            <li><strong>결재 상신 (API 호출):</strong> SCM에서 결재 요청 시, 결재 문서(HTML), 기안자, 결재선 정보를 DAMO API로 전송합니다.</li>
+                            <li><strong>상태 수신 (Webhook):</strong> DAMO 시스템에서 사용자가 승인/반려 등 결재를 진행하면, DAMO 서버가 SCM의 Callback URL로 결재 상태(최종���인, 반려 등)를 실시간 전송합니다.</li>
+                            <li><strong>상태 동기화:</strong> SCM은 Webhook으로 수신한 데이터를 기반으로 내부 결재 상태를 업데이트하고 후속 프로세스를 트리거합니다.</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <hr class="divider">
+
+                <div class="feature-detail">
+                    <h4>KODATA API 연동 (해외 기업 신용정보 조회)</h4>
+                    <p>KODATA(한국평가데이터) API를 활용하여, SCM 시스템 내에서 해외 기업의 신용 보고서를 직접 조회하고 관리하는 기능을 구현했습니다.</p>
+                    <div class="process-box">
+                        <h5>💡 핵심 프로세스 (비동기 처리)</h5>
+                        <ol class="process-flow">
+                            <li><strong>보고서 요청 (P040):</strong> 사용자가 특정 해외 기업의 보고서를 요청하면, KODATA API를 호출하여 접수합니다.</li>
+                            <li><strong>상태 확인 (P050):</strong> Spring Scheduler 기반의 배치 작업으로, 주기적으로 API를 호출해 보고서 처리 상태를 확인하고 DB를 업데이트합니다.</li>
+                            <li><strong>보고서 수신 (P060):</strong> 작성이 완료된 보고서 데이터를 API로 수신하여 기업정보, 재무정보, 주주정보 등을 파싱하고 SCM DB에 저장합니다.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="feature-detail">
+                    <h4>Glosign API 연동 (전자계약 자동화)</h4>
+                    <p>Glosign(글로사인) 전자계약 서비스를 연동하여, 계약서 발송부터 서명 완료까지 전 과정을 자동화했습니다.</p>
+                    <div class="process-box">
+                        <h5>💡 핵심 프로세스 (API & Webhook 양방향 통신)</h5>
+                        <ol class="process-flow">
+                            <li><strong>계약 발송 (API 호출):</strong> SCM에서 계약이 승인되면, 계약 문서와 서명자 정보를 Glosign API로 전송하여 서명을 요청합니다.</li>
+                            <li><strong>상태 수신 (Webhook):</strong> 서명 상태가 변경될 때마다 Glosign 서버가 SCM의 Webhook URL로 실시간 알림을 보내주면, 이를 수신하여 계약 상태를 자동 업데이트합니다.</li>
+                            <li><strong>완료 문서 저장:</strong> 모든 서명이 완료되면 Glosign API를 통해 최종 계약서를 다운로드하여 SCM 시스템에 보관합니다.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech-stack" class="section">
+            <h2 class="section-title">기술 스택</h2>
+            <div class="tech-stack-grid">
+                <div class="tech-category">
+                    <h4>Backend</h4>
+                    <span>Java</span>
+                    <span>Spring Framework</span>
+                    <span>MyBatis</span>
+                    <span>Spring Security</span>
+                </div>
+                <div class="tech-category">
+                    <h4>Frontend</h4>
+                    <span>Google Polymer</span>
+                    <span>JavaScript</span>
+                    <span>HTML/CSS</span>
+                    <span>Bower</span>
+                </div>
+                <div class="tech-category">
+                    <h4>Database</h4>
+                    <span>Oracle</span>
+                    <span>SQL</span>
+                </div>
+                <div class="tech-category">
+                    <h4>Architecture & Etc.</h4>
+                    <span>Layered Architecture</span>
+                    <span>RESTful API</span>
+                    <span>Git</span>
+                    <span>Apache Ant</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="contribution" class="section">
+            <h2 class="section-title">종합 기여 및 성장</h2>
+            <p>이 프로젝트를 통해 엔터프라이즈급 애플리케이션의 설계부터 개발, 배포까지 전 과정에 깊이 참여하며 다음과 같은 역량을 강화했습니다.</p>
+            <ul>
+                <li><strong>엔터프라이즈 시스템 설계 역량:</strong> Spring Framework 기반의 계층형 아키텍처를 설계하고, 대용량 트랜잭션을 처리하는 안정적인 백엔드 시스템을 구축하는 경험을 쌓았��니다.</li>
+                <li><strong>이기종 시스템 연동 기술:</strong> SAP, 외부 API 등 여러 시스템과의 인터페이스를 개발하며 <strong>실시간 동기/비동기 통신, Webhook 수신 처리</strong> 등 데이터 연동에 대한 깊은 이해와 실무 기술을 습득했습니다.</li>
+                <li><strong>복잡한 비즈니스 로직 구현 능력:</strong> 동적 결재선과 같은 복잡한 정책을 규칙 기반으로 모듈화하여 유연하고 확장 가능한 코드로 구현하는 문제 해결 능력을 강화했습니다.</li>
+                <li><strong>프론트엔드 컴포넌트 개발:</strong> <strong>Google Polymer</strong>를 사용하여 웹 컴포넌트 기반의 UI를 개발하고, 백엔드 API와 연동하여 동적인 화면을 구현하는 경험을 쌓았습니다.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2025. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Modal HTML -->
+    <div id="portfolioModal" class="modal">
+      <span class="close">&times;</span>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                background: '#f9f9f9',
+                primaryColor: '#2a2a2a',
+                primaryTextColor: '#fff',
+                lineColor: '#555',
+                textColor: '#333',
+                fontSize: '14px'
+            }
+        });
+
+        // Modal Logic
+        document.addEventListener('DOMContentLoaded', function() {
+            var modal = document.getElementById("portfolioModal");
+            var modalContent = document.getElementById("modalContent");
+            var triggers = document.getElementsByClassName("modal-trigger");
+            var span = document.getElementsByClassName("close")[0];
+
+            for (let i = 0; i < triggers.length; i++) {
+                triggers[i].onclick = function() {
+                    modal.style.display = "block";
+                    modalContent.innerHTML = ''; // Clear previous content
+
+                    if (this.tagName.toLowerCase() === 'img') {
+                        var newImg = document.createElement('img');
+                        newImg.src = this.src;
+                        modalContent.appendChild(newImg);
+                    } else { // Mermaid div
+                        var svg = this.querySelector('svg');
+                        if (svg) {
+                            var clonedSvg = svg.cloneNode(true);
+                            clonedSvg.style.maxHeight = '85vh';
+                            clonedSvg.style.width = 'auto';
+                            modalContent.appendChild(clonedSvg);
+                        }
+                    }
+                }
+            }
+
+            var closeModal = function() {
+                modal.style.display = "none";
+            }
+
+            span.onclick = closeModal;
+            modal.onclick = function(event) {
+                // Close if clicked on the background, but not on the content itself
+                if (event.target == modal) {
+                    closeModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

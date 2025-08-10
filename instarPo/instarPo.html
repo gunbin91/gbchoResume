@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instargram 오토 프로그램 대시보드</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        :root {
+            --bg-color: #1a1a1a;
+            --card-color: #2a2a2a;
+            --primary-color: #00bfa5; /* Teal */
+            --text-color: #e0e0e0;
+            --text-secondary-color: #b0b0b0;
+            --border-color: #444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .project-meta {
+            font-size: 1rem;
+            color: var(--text-secondary-color);
+        }
+        
+        .project-meta a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .project-meta a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            background-color: var(--card-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-secondary-color);
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300bfa5" class="bi bi-check-circle-fill" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>') no-repeat left 5px;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: var(--text-secondary-color);
+            font-size: 1rem;
+        }
+
+        strong {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .tech-stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .tech-category h4 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        .tech-category span {
+            display: inline-block;
+            background-color: #333;
+            color: var(--text-secondary-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 4px;
+            font-size: 0.9rem;
+        }
+
+        .project {
+            margin-bottom: 40px;
+        }
+
+        .project:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .mermaid {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .mermaid svg {
+            max-width: 100%;
+        }
+
+        .challenge-box {
+            background-color: rgba(0, 191, 165, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .challenge-box h5 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .grid-item {
+            width: 100%;
+        }
+
+        img.content-image {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        
+        .image-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary-color);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary-color);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .project-title {
+                font-size: 1.4rem;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="myModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Instargram 오토 프로그램 대시보드</h1>
+            <p class="subtitle">이미지 OCR과 웹 크롤링을 활용한 인스타그램 자동화 프로그램 모니터링 대시보드</p>
+            <p class="project-meta">
+                <strong>프로젝트 기간:</strong> 2018.09.01 ~ 2018.09.22 | 
+                <strong>참여 인원:</strong> 2명 | 
+                <strong>담당 업무:</strong> 대시보드 페이지 전체 개발 <br>
+                <strong>GitHub:</strong> <a href="https://github.com/gunbin91/instargram-auto-macro-dashboard" target="_blank">instargram-auto-macro-dashboard</a>
+            </p>
+        </header>
+
+        <section id="overview" class="section">
+            <h2 class="section-title">프로젝트 개요</h2>
+             <div class="content-grid">
+                <div class="grid-item">
+                    <p>
+                        '인스타그램 자동 팔로우/좋아요 프로그램'의 진행 상황을 시각적으로 모니터링하기 위한 웹 대시보드입니다. 기존 프로그램은 이벤트 기록 기능이 부재하여 진행 현황 파악이 어려웠습니다. 이 문제를 해결하기 위해, 프로그램의 동작 화면을 주기적으로 캡처하고, 캡처된 이미지로부터 <strong>Azure Vision API</strong>를 사용해 텍스트 데이터를 추출하여 통계 정보를 시각화하는 대시보드를 개발했습니다.
+                    </p>
+                </div>
+                <div class="grid-item">
+                    <img src="images/img1.jpg" alt="오토프로그램 캡쳐 화면" class="content-image">
+                    <p class="image-description">사진1. 오토프로그램 캡쳐 화면</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech-stack" class="section">
+            <h2 class="section-title">기술 스택</h2>
+            <div class="tech-stack-grid">
+                <div class="tech-category">
+                    <h4>백엔드</h4>
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>Jinja2</span>
+                    <span>WSGI</span>
+                </div>
+                <div class="tech-category">
+                    <h4>프론트엔드</h4>
+                    <span>JavaScript</span>
+                    <span>HTML/CSS</span>
+                    <span>Ajax</span>
+                    <span>W3.css</span>
+                </div>
+                <div class="tech-category">
+                    <h4>데이터베이스</h4>
+                    <span>SQL Server 2017</span>
+                </div>
+                <div class="tech-category">
+                    <h4>외부 API & Tools</h4>
+                    <span>Azure Vision OCR API</span>
+                    <span>Google Graph API</span>
+                    <span>Github</span>
+                    <span>Atom</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="core-features" class="section">
+            <h2 class="section-title">핵심 기능</h2>
+
+            <div class="project">
+                <h3 class="project-title">데이터 추출 및 시각화</h3>
+                 <ul>
+                    <li><strong>이미지 분석 및 데이터 추출:</strong> Azure Vision API를 활용하여 프로그램 캡처 화면에서 팔로잉, 댓글, 좋아요 등 활동 데이터를 텍스트로 추출합니다.</li>
+                    <li><strong>데이터 시각화:</strong> 추출된 데이터를 <strong>Google Graph API</strong>를 이용해 시계열 그래프로 시각화하여, 계정별 활동 추이를 한눈에 파악할 수 있도록 구현했습니다.</li>
+                    <li><strong>실시간 데이터 크롤링:</strong> 대시보드에 등록된 계정의 현재 팔로워, 팔로잉 수를 직접 크롤링하여 최신 상태를 함께 제공합니다.</li>
+                    <li><strong>안정적인 데이터 처리:</strong> 데이터 추출 및 중복 방지를 위해 파일 처리, DB 연동 등 안정적인 백엔드 로직을 구현했습니다.</li>
+                </ul>
+
+                <h4>데이터 처리 아키텍처</h4>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <div class="mermaid">
+                            graph TD
+                                A[프로그램 자동 캡처] --> B{이미지 파일};
+                                B --> C[Azure Vision API<br>OCR로 텍스트 추출];
+                                C --> D[데이터 파싱 및 정제<br>Flask 서버];
+                                D --> E[SQL Server<br>데이터 저장];
+                                E --> F[대시보드 시각화<br>Google Graph API];
+                        </div>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img2.jpg" alt="상세 대시보드 페이지" class="content-image">
+                        <p class="image-description">사진2. 상세 대시보드 페이지</p>
+                    </div>
+                </div>
+            </div>
+            <hr style="border: 1px solid var(--border-color); margin: 40px 0;">
+            <div class="project">
+                <h3 class="project-title">사용자 인터페이스</h3>
+                
+                <div class="content-grid">
+                     <div class="grid-item">
+                        <img src="images/img3.jpg" alt="메인 페이지" class="content-image">
+                        <p class="image-description">사진3. 대시보드 Index페이지</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img4.jpg" alt="데이터 추출 테스트 페이지" class="content-image">
+                        <p class="image-description">사진4. 데이터 추출 테스트 페이지</p>
+                    </div>
+                </div>
+                 <ul>
+                    <li><strong>파일 목록 및 이미지 뷰어:</strong> 캡처된 이미지 목록을 날짜순으로 정렬하여 보여주고, 클릭 시 해당 이미지를 바로 확인할 수 있습니다. (사진5)</li>
+                    <li><strong>데이터 추출 테스트:</strong> 특정 이미지를 선택하여 어떤 데이터가 추출되는지 테스트하고, 결과를 즉시 데이터베이스에 삽입할 수 있는 기능을 제공합니다. (사진4)</li>
+                    <li><strong>동적 검색:</strong> Ajax를 활용한 아이디 검색 기능을 구현하여, 키보드 입력만으로 원하는 계정 정보를 빠르게 찾을 수 있습니다.</li>
+                    <li><strong>데이터 바로 삽입:</strong> 추출된 데이터를 '데이터 바로 삽입' 버튼을 통해 즉시 데이터베이스에 저장할 수 있습니다.</li>
+                    <li><strong>삭제 기능:</strong> 'Delete' 버튼과 비밀번호 확인을 통해 특정 아이디의 모든 데이터를 안전하게 삭제할 수 있습니다.</li>
+                </ul>
+                 <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img5.jpg" alt="전체 파일 목록 페이지" class="content-image">
+                        <p class="image-description">사진5. 전체 파일 목록 페이지</p>
+                    </div>
+                     <div class="grid-item">
+                        <img src="images/img6.jpg" alt="단일 데이터 추출 Modal" class="content-image">
+                        <p class="image-description">사진6. 단일 데이터 추출 Modal</p>
+                    </div>
+                </div>
+
+                <div class="challenge-box">
+                    <h5>💡 도전 과제 및 교훈</h5>
+                    <p><strong>OCR 정확도 및 데이터 정합성 문제:</strong> 자동화 프로그램의 UI가 업데이트되거나 상태 메시지가 달라지면 이미지 내에서 데이터 좌표가 변경되는 문제가 있었습니다. 여러 이미지 패턴을 분석하여 <strong>좌표 기반 데이터 추출 규칙</strong>을 수립하고, 90% 수준의 정확도를 확보했습니다. 또한, 'fi'를 'fj'로 오인식하는 등 API의 사소한 오류들은 규칙 기반으로 보정하며, <strong>외부 API의 한계를 이해하고 보완하는 실용적인 해결 능력</strong>을 길렀습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <h2 class="section-title">성과 및 성장</h2>
+            <ul>
+                <li><strong>첫 Python/Flask 웹 개발 경험:</strong> 처음 사용하는 기술 스택으로 프로젝트를 완성하며, 새로운 언어와 프레임워크에 대한 학습 능력과 자신감을 얻었습니다.</li>
+                <li><strong>외부 API 활용 능력:</strong> Azure, Google 등 외부 API를 연동하고 비즈니스 요구사항에 맞게 활용하는 실전 경험을 쌓았습니다.</li>
+                <li><strong>데이터 파싱 및 정제 역량:</strong> 정형/비정형 데이터(이미지 OCR 결과)를 다루고, 다양한 예외 케이스를 처리하며 데이터 처리의 중요성을 깨달았습니다.</li>
+                <li><strong>문제 해결 능력:</strong> 정해진 방법이 없는 문제(불규칙한 UI)에 대해, 스스로 가설을 세우고 규칙을 만들어 해결하는 과정을 통해 엔지니어로서의 문제 해결 능력을 길렀습니다.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2025. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                background: '#f9f9f9',
+                primaryColor: '#2a2a2a',
+                primaryTextColor: '#fff',
+                lineColor: '#555',
+                textColor: '#333',
+                fontSize: '14px'
+            }
+        });
+    </script>
+
+    <script>
+    var modal = document.getElementById("myModal");
+    var modalImg = document.getElementById("img01");
+    var images = document.getElementsByClassName("content-image");
+    for (var i = 0; i < images.length; i++) {
+        images[i].onclick = function(){
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+    }
+    var span = document.getElementsByClassName("close")[0];
+    span.onclick = function() { 
+        modal.style.display = "none";
+    }
+    </script>
+</body>
+</html>

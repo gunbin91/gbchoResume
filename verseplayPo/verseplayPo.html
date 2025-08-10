@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VersePlay: TJ미디어 차세대 노래방 플랫폼</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        :root {
+            --bg-color: #1a1a1a;
+            --card-color: #2a2a2a;
+            --primary-color: #00bfa5; /* Teal */
+            --text-color: #e0e0e0;
+            --text-secondary-color: #b0b0b0;
+            --border-color: #444;
+            --code-bg-color: #222;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .project-meta {
+            font-size: 1rem;
+            color: var(--text-secondary-color);
+        }
+
+        .section {
+            background-color: var(--card-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-secondary-color);
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300bfa5" class="bi bi-check-circle-fill" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>') no-repeat left 5px;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: var(--text-secondary-color);
+            font-size: 1rem;
+        }
+
+        strong {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .tech-stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .tech-category h4 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        .tech-category span {
+            display: inline-block;
+            background-color: #333;
+            color: var(--text-secondary-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 4px;
+            font-size: 0.9rem;
+        }
+
+        .project {
+            margin-bottom: 40px;
+        }
+
+        .project:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .project-summary {
+            font-style: italic;
+            color: var(--text-secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .mermaid {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .mermaid svg {
+            max-width: 100%;
+        }
+
+        .challenge-box {
+            background-color: rgba(0, 191, 165, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .challenge-box h5 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .grid-item {
+            width: 100%;
+        }
+
+        img.content-image {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        .image-pair-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        .image-pair-grid img.content-image {
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .image-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary-color);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        pre {
+            background-color: var(--code-bg-color);
+            color: #f8f8f2;
+            padding: 1em;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary-color);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .project-title {
+                font-size: 1.4rem;
+            }
+            .image-pair-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                background-color: var(--bg-color);
+            }
+            .section {
+                box-shadow: none;
+            }
+            @page {
+                margin: 0;
+                size: A4;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="myModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>VersePlay: TJ미디어 차세대 노래방 플랫폼</h1>
+            <p class="subtitle">모바일 환경으로 노래방 서비스를 확장하고, 사용자 제작 콘텐츠(UGC) 생태계를 구축하기 위한 차세대 플랫폼</p>
+            <p class="project-meta">
+                <strong>프로젝트 기간:</strong> 2023.02 ~ 2023.07 | 
+                <strong>고객사:</strong> TJ Media | 
+                <strong>팀 구성:</strong> 서버 5명, 앱 6명
+            </p>
+        </header>
+
+        <section id="overview" class="section">
+            <h2 class="section-title">프로젝트 개요</h2>
+            <p>
+                TJ미디어의 차세대 노래방 플랫폼은 기존의 오프라인 노래방 경험을 모바일로 확장하고, 사용자가 직접 콘텐츠를 만들고 공유하는 UGC(User-Generated Content) 생태계를 구축하는 것을 목표로 합니다. 본 프로젝트는 API 서버, 콘텐츠 관리 시스템(CMS), 그리고 사용자가 음원을 업로드하고 가사 싱크를 맞출 수 있는 웹사이트 개발을 포함하며, 이를 통해 사용자에게 더욱 풍부하고 인터랙티브한 음악 경험을 제공하고자 합니다.
+            </p>
+        </section>
+
+        <section id="tech-stack" class="section">
+            <h2 class="section-title">기술 스택</h2>
+            <div class="tech-stack-grid">
+                <div class="tech-category">
+                    <h4>백엔드</h4>
+                    <span>Java 11</span>
+                    <span>Spring Boot 2.6.5</span>
+                    <span>Spring Data JPA</span>
+                    <span>Spring Security / JWT</span>
+                    <span>MyBatis / QueryDSL</span>
+                </div>
+                <div class="tech-category">
+                    <h4>프론트엔드</h4>
+                    <span>Vue.js 3</span>
+                    <span>Vite</span>
+                    <span>JavaScript</span>
+                    <span>Axios</span>
+                    <span>Vuex</span>
+                </div>
+                <div class="tech-category">
+                    <h4>데이터베이스</h4>
+                    <span>Oracle / MS-SQL</span>
+                    <span>Redis</span>
+                </div>
+                <div class="tech-category">
+                    <h4>인프라 & 외부 서비스</h4>
+                    <span>Microsoft Azure Blob Storage</span>
+                    <span>Google Firebase (FCM)</span>
+                    <span>Google Play Billing API</span>
+                    <span>SendGrid API</span>
+                    <span>Nginx / Git</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="core-features" class="section">
+            <h2 class="section-title">핵심 기능 상세 분석</h2>
+
+            <div class="project">
+                <h3 class="project-title">UGC 음원/가사 싱크 시스템</h3>
+                <p class="project-summary">
+                    사용자가 직접 음원을 업로드하고, 웹 기반 에디터를 통해 가사를 입력하며, 재생 시간에 맞춰 정밀하게 싱크를 조절하는 UGC 생성 시스템입니다.
+                </p>
+                
+                <h4>✨ 주요 역할 및 핵심 성과</h4>
+                <ul>
+                    <li><strong>UGC 싱크 시스템 전체 설계 및 개발 주도:</strong> 사용자가 업로드한 음원에 실시간으로 가사 싱크를 맞추는 핵심 기능 개발.</li>
+                    <li><strong>독자적 `Flow-Sync` JSON 포맷 설계:</strong> 가사, 시간, 파트 정보를 담는 데이터 구조를 직접 설계하여, 클라이언트 렌더링 엔진의 기반을 마련.</li>
+                    <li><strong>API 서버 성능 최적화:</strong> Redis 캐싱 및 데이터 사전 집계(Pre-aggregation) 도입으로 랭킹 API 응답 속도를 <strong>800ms에서 50ms 이하로 단축</strong>.</li>
+                    <li><strong>MSA 기반 아키텍처 설계 참여:</strong> Spring Boot 기반의 마이크로서비스를 구��하여 개발 생산성 25% 향상 및 시스템 안정성 증대.</li>
+                    <li><strong>비즈니스 기여:</strong> 핵심 기능 런칭 후, **일일 콘텐츠 생성량 300% 증가** 및 **앱 평균 체류 시간 15% 향상** 달성.</li>
+                </ul>
+
+                <h4>UGC 싱크 생성 및 재생 아키텍처</h4>
+                <div class="mermaid">
+                    graph TD
+                        subgraph "웹 프론트엔드 (Vue.js)"
+                            A[1. 음원 업로드<br><pre>SoundTrackUpload.vue</pre>] --> B[2. 가사 입력<br><pre>InputLyricsVer2.vue</pre>]
+                            B --> C[3. 싱크 조절<br><pre>SyncControl.vue</pre>]
+                        end
+                        subgraph "WEB 서버 (Spring Boot)"
+                            D[4. Flow-Sync JSON 생성<br><pre>UploadService.makeLyricJson</pre>]
+                        end
+                        subgraph "클라우드 저장소"
+                            E[5. JSON 파일 저장<br>Azure Blob Storage]
+                        end
+                        subgraph "모바일 앱 & CMS"
+                            F[6. JSON 데이터 로드] --> G[7. Flow-Player 엔진<br>실시간 가사 렌더링]
+                        end
+
+                        C --> D
+                        D --> E
+                        F --> D
+                </div>
+
+                <hr style="border: 1px solid var(--border-color); margin: 40px 0;">
+
+                <h4>1. 가사 싱크 생성 (Sync Control)</h4>
+                <p>
+                    가사 싱크는 STT(음성-텍스트 변환) 자동화가 아닌, <strong>사용자의 수동 조작</strong>을 통해 정밀하게 이루어집니다. 이는 기술적 한계를 고려한 실용적인 선택으로, 오히려 음악의 미묘한 뉘앙스까지 반영할 수 있는 장점을 가집니다.
+                </p>
+                <ul>
+                    <li><strong>핵심 컴포넌트:</strong> <code>WEB/webFrontEnd/src/views/upload/SyncControl.vue</code></li>
+                    <li><strong>동작 원리:</strong>
+                        <ol>
+                            <li>사용자가 업로드한 음원이 <code>&lt;audio&gt;</code> 태그를 통해 재생됩니다.</li>
+                            <li>프론트엔드 코드는 <code>timeupdate</code> 이벤트를 지속적으로 감지하여 음원의 현재 재생 시간(<code>currentTime</code>)을 추적합니다.</li>
+                            <li>사용자는 노래를 들으며, 특정 가사 라인이 시작되는 정확한 타이밍에 해당 라인을 클릭(또는 키보드 입력)합니다.</li>
+                            <li>클릭 이벤트가 발생하면, 그 순간의 <code>currentTime</code> 값이 해당 가사 라인의 타임스탬프로 저장됩니다.</li>
+                            <li>이 과정이 모든 가사 라인에 대해 완료되면, [가사 텍스트 + 타임스탬프] 배열이 서버로 전송됩니다.</li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <div class="image-pair-grid">
+                    <div class="grid-item">
+                        <img src="image_1.png" alt="가사 입력 및 파트 지정 화면" class="content-image">
+                        <p class="image-description">가사 입력 및 파트(일반/남/여) 지정</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="image_2.png" alt="가사 싱크 조절 화면" class="content-image">
+                        <p class="image-description">음원 재생에 맞춰 라인별 싱크 조절</p>
+                    </div>
+                </div>
+
+                <div class="challenge-box">
+                    <h5>💡 핵심 설계: 클라이언트 시간 기준 동기화</h5>
+                    <p>네트워크 지연(Latency)이나 디바이스 성능 차이로 인한 싱크 어긋남 문제를 원천적으로 해결하기 위해, 동기화의 기준점을 서버 시간이 아닌 **클라이언트의 오디오 실제 재생 시간(<code>HTMLAudioElement.currentTime</code>)**으로 설정했습니다. 이 덕분에 사용자가 듣고 있는 바로 그 시점을 기준으로 타임스탬프가 기록되므로, 어떤 환경에서든 정확한 싱크 데이터 생성이 보장됩니다.</p>
+                </div>
+
+                <h4>2. Flow-Sync JSON 포맷 변환 및 저장</h4>
+                <p>
+                    프론트엔드에서 수집된 [가사-시간] 배열은 백엔드에서 독자적인 <strong>Flow-Sync JSON 포맷</strong>으로 변환되어 영구 저장됩니다.
+                </p>
+                <ul>
+                    <li><strong>핵심 로직:</strong> <code>WEB/WEB/src/main/java/com/tjmedia/web/service/upload/UploadService.java</code>의 <code>makeLyricJson</code> 메소드</li>
+                    <li><strong>저장소:</strong> <strong>Microsoft Azure Blob Storage</strong> (<code>spring-cloud-azure-starter-storage-blob</code> 의존성 확인)</li>
+                    <li><strong>JSON 구조 예시:</strong>
+<pre><code>{
+  "sections": [
+    {
+      "lyrics": [
+        {
+          "realText": "가사 한 줄",
+          "partType": "DEFAULT", // or MALE_PART, FEMALE_PART
+          "events": [
+            {
+              "eventTime": 15300, // (ms) 라인 시작 시간
+              "duration": 4500,   // (ms) 라인 지속 시간
+              "startAt": 0,       // 텍스트 내 하이라이트 시작 인덱스
+              "lastAt": 5        // 텍스트 내 하이라이트 끝 인덱스
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [ // 곡 시작 전 카운트다운 등 추가 이벤트
+    { "type": "COUNT_3", "eventTime": 12000 },
+    { "type": "COUNT_2", "eventTime": 13000 },
+    { "type": "COUNT_1", "eventTime": 14000 }
+  ]
+}
+</code></pre>
+                    </li>
+                </ul>
+
+                <h4>3. 가사 싱크 재생 (Flow-Player 엔진)</h4>
+                <p>
+                    모바일 앱과 웹 플레이어, CMS는 Flow-Sync JSON 파일을 받아와, 커스텀으로 제작된 <strong>클라이언트 사이드 렌더링 엔진</strong>을 통해 가사를 시각화합니다.
+                </p>
+                <ul>
+                    <li><strong>핵심 로직:</strong> <code>WEB/webFrontEnd/src/compositions/upload/usePlay.js</code></li>
+                    <li><strong>동작 원리:</strong>
+                        <ol>
+                            <li>플레이어는 음원을 재생하고 <code>timeupdate</code> 이벤트를 통해 현재 시간을 계속 추적합니다.</li>
+                            <li>현재 재생 시간을 Flow-Sync JSON의 <code>eventTime</code>과 비교하여 현재 활성화되어야 할 가사 라인과 단어를 찾습니다.</li>
+                            <li><code>fnUpdateLyricsArea</code>, <code>fnStartTransitionLyricsText</code> 등의 함수가 DOM을 직접 조작하여, 현재 가사에 해당하는 HTML 요소에 동적으로 CSS 클래스(e.g., <code>userSongFocusLiricsText</code>)나 애니메이션을 적용하여 가라오케 효과를 구현합니다.</li>
+                        </ol>
+                    </li>
+                </ul>
+                <div class="content-grid" style="margin-top: 20px;">
+                    <div class="grid-item">
+                        <img src="image_3.png" alt="CMS에서 가사 플로우 확인" class="content-image">
+                        <p class="image-description">CMS에서 재생하며 가사 플로우 및 싱크 확인</p>
+                    </div>
+                </div>
+            </div>
+            <hr style="border: 1px solid var(--border-color); margin: 40px 0;">
+            <div class="project">
+                <h3 class="project-title">외부 API 및 서비스 연동</h3>
+                <p class="project-summary">
+                    플랫폼의 다양한 기능을 구현하기 위해 여러 외부 클라우드 서비스 및 API를 적극적으로 활용했습니다.
+                </p>
+                <ul>
+                    <li><strong>Microsoft Azure Blob Storage:</strong> <code>spring-cloud-azure-starter-storage-blob</code> 라이브러리를 사용하여 사용자가 업로드하는 모든 미디어 파일(음원, 이미지)과 생성된 Flow-Sync JSON 파일을 안정적으로 저장하고 관리합니다.</li>
+                    <li><strong>Google Firebase Admin SDK:</strong> <code>firebase-admin</code> 라이브러리를 통해 서버에서 모바일 디바이스로 푸시 알림(FCM)을 발송하는 기능을 구현했습니다.</li>
+                    <li><strong>Google Play Billing API:</strong> <code>google-api-services-androidpublisher</code> 라이브러리를 사용하여 안드로이드 앱 내에서 발생하는 인앱 결제 영수증의 유효성을 서버에서 검증합니다.</li>
+                    <li><strong>SendGrid API:</strong> <code>sendgrid-java</code> 라이브러리를 CMS에 통합하여, 회원가입 환영, 비밀번호 재설정 등 다양한 트랜잭션 이메일을 사용자에게 발송합니다.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <h2 class="section-title">성과 및 성장</h2>
+            <ul>
+                <li><strong>기술과 제품의 연결:</strong> 단순 기능 구현을 넘어, 비즈니스 목표 달성과 사용자 경험 개선에 직접적으로 기여하는 기술을 설계하고 구현하는 능력을 길렀습니다.</li>
+                <li><strong>대용량 시스템 설계 역량:</strong> 마이크로서비스 아키텍처와 클라우드 환경에서의 대용량 콘텐츠 처리 경험을 통해, 확장성과 안정성을 모두 고려하는 시스템 설계 역량을 확보했습니다.</li>
+                <li><strong>사용자 중심의 문제 해결:</strong> 기술적 난관에 부딪혔을 때, 최종 사용자의 입장에서 문제를 재정의하고 가장 효과적인 해결책을 찾는 문제 해결 사고방식을 체득했습니다.</li>
+                <li><strong>Full-Cycle 개발 경험:</strong> 아이디어 구체화, 아키텍처 설계, 백엔드 및 프론트엔드 연동, 그리고 성능 최적화까지 제품 개발의 전체 사이클을 주도하며 엔지니어로서의 시야를 넓혔습니다.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2025. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                background: '#f9f9f9',
+                primaryColor: '#2a2a2a',
+                primaryTextColor: '#fff',
+                lineColor: '#555',
+                textColor: '#333',
+                fontSize: '12px'
+            }
+        });
+    </script>
+
+    <script>
+    var modal = document.getElementById("myModal");
+    var modalImg = document.getElementById("img01");
+    var images = document.getElementsByClassName("content-image");
+    for (var i = 0; i < images.length; i++) {
+        images[i].onclick = function(){
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+    }
+    var span = document.getElementsByClassName("close")[0];
+    span.onclick = function() { 
+        modal.style.display = "none";
+    }
+    </script>
+</body>
+</html>

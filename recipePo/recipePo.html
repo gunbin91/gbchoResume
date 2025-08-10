@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>레서피 커뮤니티 사이트 프로젝트 보고서</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        :root {
+            --bg-color: #1a1a1a;
+            --card-color: #2a2a2a;
+            --primary-color: #00bfa5; /* Teal */
+            --text-color: #e0e0e0;
+            --text-secondary-color: #b0b0b0;
+            --border-color: #444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .project-meta {
+            font-size: 1rem;
+            color: var(--text-secondary-color);
+        }
+
+        .section {
+            background-color: var(--card-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-secondary-color);
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300bfa5" class="bi bi-check-circle-fill" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>') no-repeat left 5px;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: var(--text-secondary-color);
+            font-size: 1rem;
+        }
+
+        strong {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .tech-stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .tech-category h4 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        .tech-category span {
+            display: inline-block;
+            background-color: #333;
+            color: var(--text-secondary-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 4px;
+            font-size: 0.9rem;
+        }
+
+        .project {
+            margin-bottom: 40px;
+        }
+
+        .project:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .project-summary {
+            font-style: italic;
+            color: var(--text-secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .mermaid {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .mermaid svg {
+            max-width: 100%;
+        }
+
+        .challenge-box {
+            background-color: rgba(0, 191, 165, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .challenge-box h5 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .content-grid .grid-item:only-child {
+            grid-column: span 2;
+            justify-self: center;
+            max-width: 60%;
+        }
+
+        .grid-item {
+            width: 100%;
+        }
+
+        img.content-image {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer; /* Add cursor pointer to indicate it's clickable */
+        }
+
+        #flow-sync-image {
+            height: 350px; /* 다이어그램과 비슷한 높이로 조정 */
+            object-fit: cover;
+        }
+
+        .image-pair-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .image-pair-grid img.content-image {
+            height: 250px;
+            object-fit: cover;
+        }
+
+        
+        
+        .image-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary-color);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary-color);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .project-title {
+                font-size: 1.4rem;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="myModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>레서피 커뮤니티 사이트</h1>
+            <p class="subtitle">레시피 공유 및 실시간 채팅이 가능한 SNS</p>
+            <p class="project-meta">
+                <strong>프로젝트 기간:</strong> 2018.03.15 ~ 2018.04.05 | 
+                <strong>참여인원:</strong> 3명 | 
+                <strong>담당업무:</strong> 기획, DB 설계, Framework 설계, 디자인, 자유 게시판, 실시간 채팅, 사용자 검색, 사용자(or 마이) 페이지
+            </p>
+        </header>
+
+        <section id="overview" class="section">
+            <h2 class="section-title">Introduction</h2>
+            <p>
+                아래의 통계 자료와 같이 1인 가구 계층이 점점 증가하는 추세입니다. 그리하여 1인 가구 계층의 가장 걱정거리 중 하나인 식사 해결 문제에 도움이 되고자 하여 '레시피 공유'라는 콘텐츠로 홈페이지 개발에 착수하게 되었습니다.
+            </p>
+            <p>
+                레시피는 모든 사용자가 작성할 수 있으며 관리자의 승인을 받아 홈페이지에 기재될 수 있게 하였으며 사용자가 원하는 레시피를 본인의 페이지에 스크랩 할 수 있도록 하였습니다. 또한 단순히 레시피를 공유하고 스크랩해 놓는 사이트가 아닌 채팅( 1:1 또는 그룹) 및 팔로우 등의 기능을 추가하여 SNS로서의 기능을 추가함으로서 홈페이지 사용자들의 조금 더 활발한 활동을 기대할 수 있도록 개발하였습니다.
+            </p>
+            <div class="content-grid">
+                <div class="grid-item">
+                    <img src="images/img1.jpg" alt="통계청 인구주택조사 통계표" class="content-image">
+                    <p class="image-description">사진1. 통계청 인구주택조사 통계표 (1인 가구 및 평균 가구원수 변화 그래프)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech-stack" class="section">
+            <h2 class="section-title">Use Technology</h2>
+            <div class="tech-stack-grid">
+                <div class="tech-category">
+                    <h4>개발 환경</h4>
+                    <span>Windows7</span>
+                    <span>Mac OS 10</span>
+                </div>
+                <div class="tech-category">
+                    <h4>사용 도구</h4>
+                    <span>Eclipse(STS)</span>
+                    <span>SQL Developer</span>
+                    <span>AWS(Amazon Web Service)</span>
+                    <span>GITHUB</span>
+                </div>
+                <div class="tech-category">
+                    <h4>사용 언어</h4>
+                    <span>Java</span>
+                    <span>JSP</span>
+                    <span>HTML</span>
+                    <span>JAVASCRIPT</span>
+                    <span>JSTL</span>
+                    <span>EL</span>
+                    <span>JSON</span>
+                </div>
+                <div class="tech-category">
+                    <h4>사용 기술</h4>
+                    <span>Ajax</span>
+                    <span>소켓통신</span>
+                    <span>Jquery</span>
+                </div>
+                <div class="tech-category">
+                    <h4>프레임워크</h4>
+                    <span>SPRING</span>
+                    <span>MYBATIS(동적 쿼리)</span>
+                    <span>TILES(템플릿 엔진)</span>
+                </div>
+                <div class="tech-category">
+                    <h4>데이터 베이스</h4>
+                    <span>MongoDB</span>
+                    <span>ORACLE</span>
+                </div>
+                <div class="tech-category">
+                    <h4>WAS</h4>
+                    <span>Tomcat v9.0</span>
+                </div>
+                <div class="tech-category">
+                    <h4>참조 사이트</h4>
+                    <span><a href="http://www.w3schools.com" target="_blank">www.w3schools.com</a> (디자인 코드 참조)</span>
+                    <span><a href="http://github.com" target="_blank">github.com</a> (소스코드 공유 및 저장)</span>
+                    <span><a href="http://www.10000recipe.com" target="_blank">www.10000recipe.com</a> (레시피사이트 참조)</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="develop-detail" class="section">
+            <h2 class="section-title">Develop Detail - 구현 상세</h2>
+
+            <div class="project">
+                <h3 class="project-title">[홈페이지 특징]</h3>
+                <ul>
+                    <li>모든 사용자가 레시피를 등록할 수 있지만, 관리자의 승인을 받은 게시물만 홈페이지에 표시된다.</li>
+                    <li>레시피 작성 시 추가 버튼을 이용하여 설명에 대한 코멘트를 사진과 함께 등록할 수 있다.</li>
+                    <li>사용자는 원하는 레시피를 스크랩하여 자신의 페이지에 저장할 수 있다.</li>
+                    <li>쿡톡게시판(자유게시판)은 '좋아요(또는 공감)'의 기능이 있어 SNS게시물과 같은 기능을 한다.</li>
+                    <li>채팅창에서는 접속 중인 사용자들을 실시간으로 확인할 수 있다.</li>
+                    <li>채팅은 '오픈 채팅'과 '1:1'채팅으로 나뉘며, 1:1채팅은 접속 중인 사용자에 한하여 가능하다.</li>
+                    <li>'회원 찾기'기능에선 키보드 입력 시 마다 닉네임 또는 아이디에 해당하는 회원을 검색할 수 있다.</li>
+                    <li>각각의 회원 마다 사용자 페이지가 있어 해당 회원의 게시물을 확인할 수 있다.</li>
+                    <li>로그인 된 회원은 '마이 페이지'를 통하여 회원정보수정과 게시물 삭제 등의 작업이 가능하다.</li>
+                    <li>컨트롤러는 Annotation Driven을 이용하여 호출</li>
+                </ul>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[ERD]</h3>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img2.jpg" alt="SQL Developer를 이용한 ERD출력" class="content-image">
+                        <p class="image-description">사진2. SQL Developer를 이용한 ERD출력</p>
+                    </div>
+                </div>
+                <p>
+                    데이터베이스 설계는 크게 회원(MEMBER), 레시피(RECIPE), 자유게시판(BOARD) 3가지로 나누어 세분화
+                </p>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[디자인 - Tiles 템플릿 엔진]</h3>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img3.jpg" alt="홈페이지 디자인 패턴" class="content-image">
+                        <p class="image-description">사진3. 홈페이지 디자인 패턴</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img4.jpg" alt="Tiles XML파일 소스코드" class="content-image">
+                        <p class="image-description">사진4. Tiles XML파일 소스코드</p>
+                    </div>
+                </div>
+                <ul>
+                    <li>홈페이지의 디자인 구성은 Tiles 템플릿 엔진을 사용하여 크게 TITLE, BODY, BOTTOM 3가지로 분류</li>
+                    <li>컨트롤러에서 Model객체를 이용하여 body부분에 해당하는 JSP파일의 경로를 'body'라는 키워드로 세팅하여 index로 리턴 후 EL태그를 이용한 호출로 VIEW를 구성하는 방식을 사용</li>
+                    <li>대부분의 디자인적 요소들의 구성은 ‘<a href="http://www.w3schools.com" target="_blank">www.w3schools.com</a>'를 참조하여 'Bootstrap'과 'w3.css'로 작성</li>
+                </ul>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[회원 정보 수정 – 이미지 파일 미리 보기]</h3>
+                <div class="image-pair-grid">
+                    <div class="grid-item">
+                        <img src="images/img5.jpg" alt="마이 페이지 회원정보수정" class="content-image">
+                        <p class="image-description">사진5. 마이 페이지 회원정보수정</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img6.jpg" alt="form 정보 검사 및 파일 미리 보기 자바스크립트 코드" class="content-image">
+                        <p class="image-description">사진6. form 정보 검사 및 파일 미리 보기 자바스크립트 코드</p>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>프로필 사진 변경 input 스크립트:</strong> file타입 input태그의 display속성을 'none'으로 하여 숨기고, 마우스 오버 시 사진이 바뀌는 오픈소스 태그의 온클릭 속성을 file타입 input태그의 온 클릭으로 바꿔 치기 하여 클릭 시 프로필 사진을 변경할 수 있음</li>
+                    <li><strong>회원정보변경 form데이터 검사 후 submit:</strong> 사진6의 'test(button)'메서드의 button객체는 사진5의 '수정'버튼 객체이며 test메서드는 해당 버튼의 온 클릭 메서드이다. JQUERY를 이용하여 패스워드와 리 패스워드 input객체의 벨류 값을 비교하여 미 입력 / 불일치 / 일치로 나누어 두 패스워드가 일치할 경우에만 form데이터를 보내어 수정할 수 있게 설정</li>
+                    <li><strong>사진 미리 보기 스크립트 코드:</strong> 사진6의 'miri(file)'메서드는 파일미리보기 기능을 하는 메서드이며 'file'객체는 숨겨진 file타입의 input태그 객체이다. FileReader객체를 생성하여 배열로 반환되는 file객체의 첫 번째 인덱스 객체를 뽑아내 파일이 선택 될 시 호출되는 onload메서드를 재 정의하여 FileReader객체의 속성인 result를 이미지파일의 src속성으로 바꾸어 파일 선택 시 미리 보기가 가능하게끔 설정</li>
+                </ul>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[게시판 글쓰기 - 복수 파일 미리 보기]</h3>
+                <div class="image-pair-grid">
+                    <div class="grid-item">
+                        <img src="images/img7.jpg" alt="자유게시판 사진 등록 미리 보기 script 소스코드" class="content-image">
+                        <p class="image-description">사진7. 자유게시판 사진 등록 미리 보기 script 소스코드</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img8.jpg" alt="자유게시판 사진 등록 미리 보기 화면" class="content-image">
+                        <p class="image-description">사진8. 자유게시판 사진 등록 미리 보기 화면</p>
+                    </div>
+                </div>
+                <ul>
+                    <li>게시판에 사진 등록 시 여러 개의 이미지 파일 등록 가능</li>
+                    <li><strong>복수 파일 미리 보기 스크립트 코드:</strong> 사진7의 소스코드에서 인자인'fs'는 file타입의 input태그 객체이며 파일 선택 시 작동되는 메서드이다. 파일 선택 시 이미지 파일 배열을 반복문을 통해 차례대로 뽑아내어 각각의 이미지 파일 result값을 src로 하는 img태그의 html코드를 문자열로 만들어 영역 태그 안에 삽입하는 기능을 한다.</li>
+                </ul>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[자유게시판 - Ajax]</h3>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img9.jpg" alt="자유게시판" class="content-image">
+                        <p class="image-description">사진9. 자유게시판</p>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>자유게시판 게시물 불러오기:</strong> 로그인 시 session내장객체에 로그인된 사용자의 아이디를 등록시켜 두고, 자유게시판 페이지 이동 시 서비스클래스에서 자유게시판 데이터베이스 테이블의 모든 게시물 정보를 List&lt;Map&gt;으로 받아와 각각의 게시물 Map객체에 좋아요 개수 / 댓글 개수 / 현재 로그인 사용자의 좋아요 상태를 추가하여 해당 자유게시판 페이지로 반환</li>
+                    <li><strong>'좋아요'버튼의 Ajax 처리:</strong> 게시물의 기본키와 각 게시물의 '좋아요'를 선택한 아이디를 저장할 수 있는 컬럼을 가진 테이블이 있다. session내장객체에 저장되어 있는 아이디와 매치되는 각각 게시물의 좋아요 상태를 테이블에서 불러들여 판단하고, 해당 게시물의 좋아요 상태에 따라 다른 경로의 Ajax통신으로 처리한다. 그 후 좋아요 상태인 하트의 색깔과 처리할 경로를 반대로 바꿔준다. 이 때 각각 게시물에 있는 '좋아요'버튼 태그 객체를 제어하기 위해 해당 객체의 id속성 값은 'heart+게시물의 기본 키'로 미리 설정해 두었음. '좋아요'버튼 클릭 시 해당 게시물의 기본 키와 현재 세션에 저장되어 있는 아이디를 테이블에 추가하고 '좋아요 취소'의 경우에는 해당 데이터를 삭제한다.</li>
+                </ul>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img10.jpg" alt="'좋아요'버튼의 Ajax처리 script 소스코드 일부" class="content-image">
+                        <p class="image-description">사진10. '좋아요'버튼의 Ajax처리 script 소스코드 일부</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[게시판 댓글 – SQL 조인 및 MyBatis 동적 쿼리]</h3>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img11.jpg" alt="자유게시판 게시물 상세페이지 댓글 부" class="content-image">
+                        <p class="image-description">사진11. 자유게시판 게시물 상세페이지 댓글 부</p>
+                    </div>
+                </div>
+                <ul>
+                    <li>게시물 클릭 시 해당 게시물의 기본 키로 게시물의 상세 사진들을 찾아 모두 불러들여 보여주는 페이지</li>
+                    <li><strong>댓글 등록:</strong> 게시물의 댓글을 관리하는 데이터베이스 테이블은 '게시물의 기본 키', '작성자 아이디', '내용' 등의 컬럼을 포함하고 있으며, 댓글을 등록할 수 있는 form태그를 이용하여 해당 DB테이블에 데이터를 삽입하여 댓글을 등록한다.</li>
+                    <li><strong>댓글 삭제:</strong> session내장객체에 저장되어 있는 현재 로그인된 사용자의 아이디와 댓글의 작성자 아이디를 비교하여 일치 할 시 데이터베이스에서 해당 댓글을 데이터를 삭제할 수 있는 삭제 버튼 표시</li>
+                    <li><strong>댓글 목록 불러오기:</strong> 댓글은 게시물의 상세페이지에서만 볼 수 있도록 하였기 때문에 해당 게시물의 기본 키와 대응하는 댓글 테이블 데이터들을 작성자의 정보를 가지고 있는 멤버테이블과 조인 시켜 댓글 작성 날짜를 오름차순 정렬로 하여 가져온다.</li>
+                </ul>
+                <div class="image-pair-grid">
+                    <div class="grid-item">
+                        <img src="images/img12.jpg" alt="댓글과 작성자 정보 조인 SQL쿼리" class="content-image">
+                        <p class="image-description">사진12. 댓글과 작성자 정보 조인 SQL쿼리</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img13.jpg" alt="댓글 개수 SQL 동적 쿼리" class="content-image">
+                        <p class="image-description">사진13. 댓글 개수 SQL 동적 쿼리</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[회원 검색 - Ajax, Json, Gson]</h3>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img14.jpg" alt="회원 검색 페이지" class="content-image">
+                        <p class="image-description">사진14. 회원 검색 페이지</p>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>회원 목록 불러오기:</strong> 최초 회원 검색 페이지 접근 시 모든 회원의 정보를 담고 있는 데이터베이스 테이블에서 데이터를 List&lt;Map&gt; 형태로 가져오고, session내장객체에 저장되어 있는 로그인 상태 회원아이디가 팔로우 한 회원의 Map객체에는 추가적으로 팔로우인지 판별할 수 있는 키워드를 삽입하여 해당 회원을 표시할 때 '팔로우 신청' 또는 '팔로우 취소'버튼을 삽입하여 보여준다.</li>
+                    <li><strong>회원 검색 - Ajax:</strong> 검색 바의 onchange시 입력한 키워드가 아이디 또는 닉네임에 포함되는 회원 목록을 검색 할 수 있는 Ajax처리 스크립트 메서드는 'Follow Only'체크박스 클릭 시 또는 검색 바 키워드 입력 시 및 '돋보기 버튼'클릭 시 호출된다. 메서드의 인자로는 검색 바의 키워드를 뽑아낼 수 있는 input태그 객체이며 Ajax를 처리할 컨트롤러에 보낼 데이터는 '입력 키워드'와 'Follow Only'체크 박스의 체크 상태 이다. 체크 박스의 상태에 따라 팔로우 리스트 또는 전체 회원목록에서 키워드에 해당되는 회원 목록을 컨트롤러에서 '@ResponseBody' Annotation을 통해 List&lt;Map&gt;형태의 회원 목록을 Gson라이브러리를 이용하여 Json형태의 문서로 반환 받는다. 그 후 반환 받은 Json데이터를 조합하여 회원 목록을 다시 보여준다.</li>
+                    <li><strong>팔로우 신청 및 취소 - Ajax:</strong> 전체 회원 또는 검색된 회원들에 대하여 로그인 상태의 회원이 팔로우한 상태인지 판단하고 '팔로우 신청' 또는 '팔로우 취소'버튼으로 표기한다. 이 때 '팔로우 신청'버튼과 '팔로우 취소'버튼은 각기 다른 경로의 Ajax를 처리하고, 팔로우 상태에 따라 팔로우의 대상자와 피 대상자의 컬럼을 포함하는 데이터베이스 테이블에서 데이터를 추가하거나 삭제한다.</li>
+                </ul>
+                <div class="image-pair-grid">
+                    <div class="grid-item">
+                        <img src="images/img15.jpg" alt="회원 검색 Ajax스크립트 소스코드 일부" class="content-image">
+                        <p class="image-description">사진15. 회원 검색 Ajax스크립트 소스코드 일부</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img16.jpg" alt="회원 검색 Ajax처리 컨트롤러 소스코드" class="content-image">
+                        <p class="image-description">사진16. 회원 검색 Ajax처리 컨트롤러 소스코드</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img17.jpg" alt="회원 검색 SQL쿼리" class="content-image">
+                        <p class="image-description">사진17. 회원 검색 SQL쿼리</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[중복 로그인 – Socket통신, 내장 객체 활용]</h3>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img18.jpg" alt="다른 IP환경 또는 다른 브라우저에서 중복 로그인 했을 시 기존 사용자의 팝업 메시지" class="content-image">
+                        <p class="image-description">사진18. 다른 IP환경 또는 다른 브라우저에서 중복 로그인 했을 시 기존 사용자의 팝업 메시지</p>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>중복 로그인 처리 - application내장객체 활용:</strong> 로그인할 때마다 로그인 컨트롤러에서 application내장객체에 아이디를 킷값으로 벨류값에 해당 브라우저의 session내장객체를 저장한다. 이는 중복 로그인 시 session객체를 제어할 용도로 사용하며 로그인 시 해당 application객체에 해당 아이디가 존재할 시 중복 로그인으로 판단하여 해당 session객체에 로그인 상태를 판단하는 킷값을 삭제하여 기존 로그인 되어있는 사용자를 로그인 해제 시킨다.</li>
+                    <li><strong>중복 로그인 로그아웃 알림 - Socket통신:</strong> 소켓 객체를 처리하는 서비스 클래스에 회원 아이디를 킷값으로 하고, SocketSession객체를 저장하는 Map객체를 해당 클래스의 필드로 선언하여 위의 중복 로그인 판단과 동일한 상황 발생 시 해당 아이디에 해당하는 SocketSession객체를 통해 메시지를 전달하여 중복로그인이 되었음을 알리고 자동적으로 로그아웃 시킨다.</li>
+                </ul>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img19.jpg" alt="중복 로그인 처리 일부 소스코드" class="content-image">
+                        <p class="image-description">사진19. 중복 로그인 처리 일부 소스코드</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[채팅방]</h3>
+                <div class="content-grid">
+                    <div class="grid-item">
+                        <img src="images/img20.jpg" alt="채팅 페이지" class="content-image">
+                        <p class="image-description">사진20. 채팅 페이지</p>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>접속 회원 검색 - Ajax, Json, Mybatis동적쿼리:</strong> 접속 회원 검색 바에 onkeyup메서드를 등록 시켜 입력 시 마다 접속 중인 회원을 검색 할 수 있도록 설계, 해당 메서드에서 Ajax를 통하여 입력한 키워드를 컨트롤러에 전달하고 해당 키워드가 아이디 또는 닉네임에 포함되는 회원을 데이터베이스에서 찾아 반환하여 Json문서로 반환 받아 회원 목록을 재구성한다. 이 때 접속 중인 회원의 목록은 Socket통신을 처리하는 서비스클래스에 있는 접속 중인 회원 목록과 해당 회원의 SocketSession객체를 가지고 있는 Map객체를 통해 찾아내며 이 Map객체의 size속성에 1을 더한 값이 현재 접속 중인 회원의 수가 된다. 그리고 각각의 회원이 현재 로그인유저와 팔로우인지 검사하여 이를 판단할 수 있는 키워드를 넣어준다. 이때 자기 자신은 제외되며 최초 페이지 진입 시에도 같은 메서드가 호출된다.</li>
+                    <li><strong>실시간 접속 유저 표시 - Socket통신:</strong> 접속 중인 회원이 로그인 또는 로그아웃 할 때 Socket통신을 처리하는 서비스 클래스에 필드로 선언되어 있는 접속 중인 모든 회원의 SocketSession객체를 가지고 있는 Map컬렉션 객체를 통하여 모든 접속 유저들에게 메시지를 전달하여 위 접속 회원 검색 메서드를 호출하여 새로 갱신시키도록 한다.</li>
+                </ul>
+                <div class="image-pair-grid">
+                    <div class="grid-item">
+                        <img src="images/img21.jpg" alt="접속 유저 검색 서비스 클래스 메서드" class="content-image">
+                        <p class="image-description">사진21. 접속 유저 검색 서비스 클래스 메서드</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img22.jpg" alt="접속 유저 검색 동적 쿼리" class="content-image">
+                        <p class="image-description">사진22. 접속 유저 검색 동적 쿼리</p>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>1:1 채팅 메시지 알림:</strong> 1:1 채팅의 경우 메시지가 들어올 올 때, 해당 상대와의 채팅 상태가 아니거나 다른 페이지에 있을 때 알림메시지가 오도록 설계되었다. 이를 판단하기 위해 모든 페이지에 포함되는 타이틀 JSP페이지에 상태 변수를 선언해 두고 해당 상태 변수를 통해 현재 회원의 페이지 상태와 어떤 상대와의 채팅중인지를 판단할 수 있으며 이를 통해 알림메시지를 보낼지를 판단하고 보내게 된다. 모든 Socket통신을 처리하는 스크립트 또한 타이틀 JSP페이지에 설계되어 있으며, 알림 창에는 보낸 회원의 ID와 보낸 메시지가 나타나게 된다.</li>
+                </ul>
+                <div class="image-pair-grid">
+                    <div class="grid-item">
+                        <img src="images/img23.jpg" alt="채팅 메시지 알림 바" class="content-image">
+                        <p class="image-description">사진23. 채팅 메시지 알림 바</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="images/img24.jpg" alt="상태 변수 변경 메서드 및 대화 알림 코드 일부" class="content-image">
+                        <p class="image-description">사진24. 상태 변수 변경 메서드 및 대화 알림 코드 일부</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[마무리]</h3>
+                <p>
+                    해당 프로젝트를 진행하며 'Tiles'라는 템플릿 엔진을 처음 사용해보고, GitHub또한 처음 활용해 보면서 기존 자바 응용프로그램을 개발할 때와 달리 디자인적으로도 훨씬 편리하다는 것을 느꼈으며, 팀으로서 프로젝트를 진행할 때도 '관리가 훨씬 편해졌다'라는 것을 느끼며 웹 개발의 매력을 한 번 더 느끼게 된 계기가 되었습니다. 또한 Spring 프레임워크를 사용하면서 MVC패턴을 힘들이게 구현하지 않고 편리하게 구현하게 되면서 라이브러리나 프레임워크 등의 사용이 얼마나 편리함을 주게 되는 것인지도 느끼게 되었습니다. MogoDB의 사용은 실험적으로 사용해 봤으나 형식에 얽매이지 않고 사용할 수 있는 장점이 있어 간단하게 사용할 때 편하게 활용할 수 있을 것이라는 생각이 들었습니다. 또한 AWS를 통해 팀원들과 데이터베이스 관리를 공유함으로서 꼬이지 않고 더욱 확실하게 관리할 수 있다는 것을 알게 되었으며, AWS의 클라우드 시스템의 편의성을 느끼게 되었습니다. 무엇보다 이번 프로젝트를 진행하며 가장 크게 느꼈던 부분은 프로젝트에서 '데이터베이스의 접근이 생각보다 훨씬 많았다'라는 것이며 앞으로의 프로젝트를 진행할 때 '좀 더 체계적이고 유연하게 데이터베이스에 대한 접근 구조를 설계하도록 해야 하겠다'라는 것을 느꼈습니다.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3 class="project-title">[홈페이지 주소 및 GitHub주소]</h3>
+                <ul>
+                    <li><strong>홈페이지:</strong> <s>http://foods.saansoo.org/ 또는 http://13.124.70.102/</s></li>
+                    <li><strong>GitHub:</strong> <a href="https://github.com/braboteam/brabo.git" target="_blank">https://github.com/braboteam/brabo.git</a></li>
+                </ul>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>&copy; 2025. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                background: '#f9f9f9',
+                primaryColor: '#2a2a2a',
+                primaryTextColor: '#fff',
+                lineColor: '#555',
+                textColor: '#333',
+                fontSize: '12px'
+            }
+        });
+    </script>
+
+    <script>
+    // Get the modal
+    var modal = document.getElementById("myModal");
+
+    // Get the image and insert it inside the modal - use its "alt" text as a caption
+    var modalImg = document.getElementById("img01");
+    var images = document.getElementsByClassName("content-image");
+    for (var i = 0; i < images.length; i++) {
+        images[i].onclick = function(){
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+    }
+
+    // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close")[0];
+
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function() { 
+        modal.style.display = "none";
+    }
+    </script>
+</body>
+</html>
