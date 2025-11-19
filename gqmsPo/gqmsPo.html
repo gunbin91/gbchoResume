@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Portfolio | GQMS 품질 관리 시스템 고도화</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        :root {
+            --bg-color: #1a1a1a;
+            --card-color: #2a2a2a;
+            --primary-color: #00bfa5; /* Teal */
+            --text-color: #e0e0e0;
+            --text-secondary-color: #b0b0b0;
+            --border-color: #444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        header h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 10px; color: #fff; }
+        header .subtitle { font-size: 1.2rem; font-weight: 300; color: var(--primary-color); margin-bottom: 15px; }
+        header .project-meta { font-size: 1rem; color: var(--text-secondary-color); }
+        .section { background-color: var(--card-color); border-radius: 12px; padding: 35px; margin-bottom: 40px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .section-title { font-size: 2rem; font-weight: 700; color: var(--primary-color); margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-color); display: inline-block; }
+        p { font-size: 1rem; color: var(--text-secondary-color); margin-bottom: 15px; }
+        ul { list-style: none; padding-left: 0; }
+        ul li {
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300bfa5" class="bi bi-check-circle-fill" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>') no-repeat left 5px;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            color: var(--text-secondary-color);
+            font-size: 1rem;
+        }
+        strong { color: var(--primary-color); font-weight: 500; }
+        
+        .challenge-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+        .challenge-item { padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+        .challenge-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .challenge-item h4 { font-size: 1.4rem; color: #fff; margin-bottom: 10px; }
+        .challenge-item .tags { margin-bottom: 15px; }
+        .challenge-item .tags span { display: inline-block; font-size: 0.85rem; background-color: rgba(0, 191, 165, 0.1); color: var(--primary-color); padding: 4px 10px; border-radius: 15px; margin-right: 8px; }
+        .solution-box { margin-top: 15px; padding: 20px; background-color: #333; border-radius: 8px; }
+        .solution-box strong { display: block; font-size: 1.1rem; color: #fff; margin-bottom: 10px; }
+        .solution-box ul { padding-left: 5px; }
+        .solution-box ul li { list-style-type: '- '; background: none; padding-left: 15px; font-size: 0.95rem; }
+
+        .workflow-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; align-items: start; }
+        .workflow-box h4 { font-size: 1.3rem; color: #fff; margin-bottom: 15px; text-align: center; }
+        .workflow-box .mermaid { background-color: #f9f9f9; border-radius: 8px; padding: 15px; }
+        .workflow-box .description { font-size: 0.9rem; text-align: center; margin-top: 10px; color: var(--text-secondary-color); }
+
+        .tech-stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .tech-category h4 { font-size: 1.2rem; color: #fff; margin-bottom: 10px; border-left: 3px solid var(--primary-color); padding-left: 10px; }
+        .tech-category span { display: inline-block; background-color: #333; color: var(--text-secondary-color); padding: 5px 12px; border-radius: 15px; margin: 4px; font-size: 0.9rem; }
+        
+        footer { text-align: center; padding: 30px; color: var(--text-secondary-color); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>GQMS 품질 관리 시스템 고도화</h1>
+            <p class="subtitle">데이터 마이그레이션 및 승인 워크플로우 자동화</p>
+            <p class="project-meta">
+                <strong>프로젝트 기간:</strong> 2025.08 ~ 2025.11 | 
+                <strong>고객사:</strong> 케피코 | 
+                <strong>역할:</strong> 백엔드 주도 개발
+            </p>
+        </header>
+
+        <section id="overview" class="section">
+            <h2 class="section-title">프로젝트 개요</h2>
+            <p>
+                <strong>어떤 시스템인가?</strong><br>
+                GQMS(Global Quality Management System)는 PDM, KPIS 등 여러 시스템과 연동하여 부품 및 완제품의 승인 프로세스를 관리하는 케피코의 핵심 품질 관리 시스템입니다.
+            </p>
+            <p>
+                <strong>어떤 문제가 있었나?</strong><br>
+                연동 시스템(PDM)의 데이터 구조 변경과 경직된 레거시 승인 정책으로 인해, <strong>데이터 불일치</strong>가 발생하고 현업 부서의 <strong>업무 비효율이 가중</strong>되고 있었습니다.
+            </p>
+        </section>
+
+        <section id="workflow-improvement" class="section">
+            <h2 class="section-title">핵심 워크플로우 개선 (AS-IS → TO-BE)</h2>
+            <div class="workflow-comparison">
+                <div class="workflow-box">
+                    <h4>AS-IS: 경직된 프로세스</h4>
+                    <div class="mermaid">
+                        graph TD
+                            A[품번 선택] --> B{대표 ECO 자동 연계};
+                            B --> C{문서 중복 생성 불가};
+                            C --> D[순차적 문서 작성];
+                    </div>
+                    <p class="description">사용자 선택권이 없고, 제약 조건으로 인해 병목 현상이 발생했습니다.</p>
+                </div>
+                <div class="workflow-box">
+                    <h4>TO-BE: 유연한 프로세스</h4>
+                    <div class="mermaid">
+                        graph TD
+                            A[품번 선택] --> B[ECO/EO 직접 선택 팝업];
+                            B --> C{필요시 문서 중복 생성 허용};
+                            C --> D[담당자 병렬 작업 가능];
+                    </div>
+                    <p class="description">사용자에게 선택권을 부여하고 불필요한 제약을 제거하여 효율을 높였습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenges-solutions" class="section">
+            <h2 class="section-title">주요 기술 과제 및 해결 방안</h2>
+            <div class="challenge-grid">
+                <div class="challenge-item">
+                    <h4>1. 데이터 정합성 위기 해결</h4>
+                    <div class="tags">
+                        <span>Data Migration</span>
+                        <span>Spring Scheduler</span>
+                        <span>Batch Processing</span>
+                    </div>
+                    <p><strong>Challenge:</strong> PDM 시스템의 View 구조 변경으로 기존 마이그레이션 로직이 동작하지 않아, 데이터 누락 및 불일치 발생 위험이 높았습니다.</p>
+                    <div class="solution-box">
+                        <strong>Solution & My Role</strong>
+                        <ul>
+                            <li><strong>신규 스케줄러 설계:</strong> 변경된 PDM View를 안정적으로 참조하는 새로운 Spring Scheduler를 설계하고 개발했습니다.</li>
+                            <li><strong>배치 처리 적용:</strong> 대용량의 누락 데이터를 안정적으로 이관하기 위해, MyBatis의 `batchUpdate`를 활용하여 성능을 최적화하고 트랜잭션 관리를 통해 데이터 무결성을 보장했습니다.</li>
+                            <li><strong>보정 스크립트 작성:</strong> 스케줄러만으로 처리가 어려운 예외 케이스 데이터는 별도의 보정 스크립트를 작성하여 100% 이관을 완료했습니다.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="challenge-item">
+                    <h4>2. 경직된 승인 정책 개선</h4>
+                    <div class="tags">
+                        <span>Business Logic</span>
+                        <span>Refactoring</span>
+                        <span>UX Improvement</span>
+                    </div>
+                    <p><strong>Challenge:</strong> '대표 ECO 자동 연계', '문서 중복 생성 불가' 등 경직된 정책으로 인해 사용자의 불필요한 수작업과 업무 병목 현상이 발생했습니다.</p>
+                    <div class="solution-box">
+                        <strong>Solution & My Role</strong>
+                        <ul>
+                            <li><strong>핵심 로직 재설계:</strong> 기존의 복잡한 정책을 '상태(State)' 기반으로 재설계하여 코드의 복잡도를 낮추고 유지보수성을 높였습니다.</li>
+                            <li><strong>사용자 선택권 보장:</strong> ECO 자동 연동 로직을 제거하고, 사용자가 직접 팝업에서 모든 ECO/EO를 선택할 수 있도록 백엔드 API와 로직을 수정했습니다.</li>
+                            <li><strong>프로세스 유연성 확보:</strong> 문서의 Key 제약 조건을 완화하여, 필요시 사용자가 동일 조건의 문서를 중복 생성할 수 있도록 허용하여 업무 편의성을 증대시켰습니다.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contribution" class="section">
+            <h2 class="section-title">나의 기여 및 성장</h2>
+            <h4>주요 기여</h4>
+            <ul>
+                <li>데이터 마이그레이션 아키텍처 재설계 및 안정적인 데이터 이관 주도</li>
+                <li>핵심 승인 정책(ECO 선택, 중복 생성, 권한) 재설계로 업무 효율성 증대</li>
+                <li>분산된 백엔드 쿼리 리팩토링 및 서버 측 유효성 검사 강화로 시스템 안정성 향상</li>
+            </ul>
+            <h4>성장 역량</h4>
+            <ul>
+                <li>레거시 시스템 분석 및 안정적인 리팩토링 역량 강화</li>
+                <li>복잡한 비즈니스 요구사항을 유연한 기술 아키텍처로 전환하는 설계 능력 심화</li>
+                <li>대용량 데이터의 배치 처리 및 트랜잭션 관리 노하우 습득</li>
+            </ul>
+        </section>
+
+        <section id="tech-stack" class="section">
+            <h2 class="section-title">적용 기술</h2>
+            <div class="tech-stack-grid">
+                <div class="tech-category">
+                    <h4>Backend</h4>
+                    <span>Java</span>
+                    <span>Spring Framework</span>
+                    <span>MyBatis</span>
+                    <span>Spring Scheduler</span>
+                </div>
+                <div class="tech-category">
+                    <h4>Frontend</h4>
+                    <span>JSP</span>
+                    <span>JavaScript</span>
+                    <span>jQuery</span>
+                </div>
+                <div class="tech-category">
+                    <h4>Database</h4>
+                    <span>Oracle</span>
+                    <span>SQL (Batch Insert)</span>
+                </div>
+                <div class="tech-category">
+                    <h4>Tools</h4>
+                    <span>Git</span>
+                    <span>Apache Tomcat</span>
+                    <span>Jira</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                background: '#f9f9f9',
+                primaryColor: '#2a2a2a',
+                primaryTextColor: '#fff',
+                lineColor: '#555',
+                textColor: '#333',
+                fontSize: '14px'
+            }
+        });
+    </script>
+</body>
+</html>
